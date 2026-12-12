@@ -15,28 +15,28 @@ publish_mode: simple
 collections:
   - name: "products"
     label: "Produk"
-    label_singular: "Produk"
-    folder: "data/products"
-    create: true
-    delete: true
-    extension: "json"
-    format: "json"
-    slug: "{{slug}}"
-    summary: "{{name}} · Rp {{price}} · Stok {{stock}}"
-    sortable_fields: ["name", "category", "price", "stock"]
-    fields:
-      - { label: "Nama Produk", name: "name", widget: "string" }
-      - { label: "Slug URL", name: "slug", widget: "string", required: false }
-      - label: "Kategori"
-        name: "category"
-        widget: "select"
-        options: ["Handphone", "Aksesoris", "Infinix", "iPhone", "Oppo", "Realme", "Samsung", "Tecno", "Vivo", "Xiaomi"]
-      - { label: "Harga (Rupiah)", name: "price", widget: "number", value_type: "int", min: 0 }
-      - { label: "Harga Coret (opsional)", name: "compare_at_price", widget: "number", value_type: "int", required: false, min: 0 }
-      - { label: "Stok", name: "stock", widget: "number", value_type: "int", min: 0 }
-      - { label: "Foto Produk", name: "image", widget: "image" }
-      - { label: "Deskripsi", name: "description", widget: "text", required: false }
-      - { label: "Produk Aktif", name: "active", widget: "boolean", default: true }
+    files:
+      - name: "catalog"
+        label: "Katalog Produk Tambahan"
+        file: "data/products.json"
+        fields:
+          - label: "Daftar Produk"
+            name: "products"
+            widget: "list"
+            summary: "{{fields.name}} · Rp {{fields.price}} · Stok {{fields.stock}}"
+            fields:
+              - { label: "Nama Produk", name: "name", widget: "string" }
+              - { label: "Slug URL", name: "slug", widget: "string", required: false }
+              - label: "Kategori"
+                name: "category"
+                widget: "select"
+                options: ["Handphone", "Aksesoris", "Infinix", "iPhone", "Oppo", "Realme", "Samsung", "Tecno", "Vivo", "Xiaomi"]
+              - { label: "Harga (Rupiah)", name: "price", widget: "number", value_type: "int", min: 0 }
+              - { label: "Harga Coret (opsional)", name: "compare_at_price", widget: "number", value_type: "int", required: false, min: 0 }
+              - { label: "Stok", name: "stock", widget: "number", value_type: "int", min: 0 }
+              - { label: "Foto Produk", name: "image", widget: "image" }
+              - { label: "Deskripsi", name: "description", widget: "text", required: false }
+              - { label: "Produk Aktif", name: "active", widget: "boolean", default: true }
   - name: "site_settings"
     label: "Pengaturan Toko"
     files:
