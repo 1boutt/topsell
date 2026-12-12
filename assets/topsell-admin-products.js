@@ -11,6 +11,23 @@
     if (route === "aksesoris-handphone") return /aksesoris|aksesories|tws|holder|powerbank|tempered|memori|converter/.test(category);
     return category === route || category.includes(route);
   }
+  function setPrice(node, product) {
+    if (!node) return;
+    node.textContent = "";
+    if (Number(product.compare_at_price) > Number(product.price)) {
+      const oldPrice = el("del", "", money(product.compare_at_price));
+      node.appendChild(oldPrice);
+    }
+    const current = el("ins", "", money(product.price));
+    current.style.textDecoration = "none";
+    node.appendChild(current);
+  }
+  function setStock(container, product) {
+    if (product.stock === undefined || product.stock === null || product.stock === "") return;
+    let note = container.querySelector(".topsell-admin-stock");
+    if (!note) { note = el("p", "topsell-admin-stock"); container.appendChild(note); }
+    note.textContent = Number(product.stock) > 0 ? "Stok tersedia: " + product.stock : "Stok habis";
+  }
   function updateExistingCard(card, product) {
     if (product.active === false) { card.hidden = true; return; }
     card.hidden = false;
@@ -19,7 +36,8 @@
     const image = card.querySelector("img");
     if (image && product.image) { image.src = product.image; image.alt = product.name; image.removeAttribute("srcset"); }
     const price = card.querySelector(".price");
-    if (price) price.textContent = money(product.price);
+    setPrice(price, product);
+    setStock(card, product);
     card.querySelectorAll("a").forEach(a => { if (a.classList.contains("woocommerce-LoopProduct-link") || a.classList.contains("custom-detail-btn")) { if (product.product_url) a.href = product.product_url; } });
   }
   function updateDetailPage(product) {
@@ -27,12 +45,17 @@
       const notice = el("p", "topsell-admin-product-disabled", "Produk ini sedang tidak tersedia.");
       const summary = document.querySelector(".summary");
       if (summary && !summary.querySelector(".topsell-admin-product-disabled")) summary.prepend(notice);
+      document.querySelectorAll(".single_add_to_cart_button, form.cart").forEach(node => { node.hidden = true; });
       return;
     }
     const title = document.querySelector("h1.product_title");
     if (title) title.textContent = product.name;
     const price = document.querySelector(".summary .price");
-    if (price) price.textContent = money(product.price);
+    setPrice(price, product);
+    const description = document.querySelector(".woocommerce-product-details__short-description");
+    if (description && product.description) description.textContent = product.description;
+    const summary = document.querySelector(".summary");
+    if (summary) setStock(summary, product);
     const image = document.querySelector(".woocommerce-product-gallery__image img");
     if (image && product.image) { image.src = product.image; image.alt = product.name; image.removeAttribute("srcset"); image.removeAttribute("data-large_image"); }
     document.title = product.name + " | TopSell";
