@@ -1,0 +1,697 @@
+/**
+ * Frontend Styles for Topsell Product Grid & Slider
+ * Font: Plus Jakarta Sans (Ultra Lightweight CSS)
+ */
+
+.wcpjs-slider-outer,
+.wcpjs-slider-outer * {
+	box-sizing: border-box;
+	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.wcpjs-slider-outer {
+	position: relative;
+	width: 100%;
+	margin: 20px 0;
+	--wcpjs-card-bg: #ffffff;
+	--wcpjs-card-border-color: #e5e7eb;
+	--wcpjs-card-border-width: 1px;
+	--wcpjs-card-radius: 14px;
+	--wcpjs-card-padding: 14px;
+	--wcpjs-card-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+	--wcpjs-title-color: #1e293b;
+	--wcpjs-title-size: 15px;
+	--wcpjs-title-weight: 600;
+	--wcpjs-title-transform: none;
+	--wcpjs-title-lines: 2;
+	--wcpjs-price-color: #d9232a;
+	--wcpjs-price-size: 18px;
+	--wcpjs-price-weight: 800;
+	--wcpjs-strike-color: #94a3b8;
+	--wcpjs-strike-size: 13px;
+	--wcpjs-badge-bg: #d9232a;
+	--wcpjs-badge-color: #ffffff;
+	--wcpjs-star-color: #f59e0b;
+	--wcpjs-meta-color: #64748b;
+	--wcpjs-btn-bg: #0c4a60;
+	--wcpjs-btn-hover-bg: #083344;
+	--wcpjs-btn-color: #ffffff;
+	--wcpjs-btn-radius: 8px;
+	--wcpjs-arrow-bg: #ffffff;
+	--wcpjs-arrow-color: #334155;
+	--wcpjs-dot-active: #d9232a;
+	--wcpjs-dot-inactive: #e2e8f0;
+	--wcpjs-img-ratio: 1/1;
+	--wcpjs-img-fit: contain;
+	--wcpjs-cols-desktop: 5;
+	--wcpjs-cols-laptop: 4;
+	--wcpjs-cols-tablet: 3;
+	--wcpjs-cols-mobile: 2;
+	--wcpjs-grid-gap: 16px;
+}
+
+/* ==========================================================================
+   SLIDER LAYOUT (SWIPER)
+   ========================================================================== */
+.wcpjs-swiper-stage {
+	position: relative;
+	padding: 0 4px;
+}
+
+.wcpjs-swiper {
+	padding: 14px 4px 16px 4px !important;
+}
+
+.wcpjs-swiper .swiper-wrapper {
+	display: flex;
+	align-items: stretch;
+}
+
+.wcpjs-slide {
+	height: auto !important;
+	display: flex;
+}
+
+/* ==========================================================================
+   GRID LAYOUT (PURE CSS GRID - ZERO JS OVERHEAD)
+   ========================================================================== */
+.wcpjs-grid-body {
+	transition: opacity 0.2s ease;
+}
+
+.wcpjs-grid-body.wcpjs-loading {
+	opacity: 0.45;
+	pointer-events: none;
+}
+
+.wcpjs-grid-container {
+	display: grid;
+	grid-template-columns: repeat(var(--wcpjs-cols-desktop), minmax(0, 1fr));
+	gap: var(--wcpjs-grid-gap);
+	padding-top: 12px;
+}
+
+.wcpjs-grid-item {
+	display: flex;
+	min-width: 0;
+}
+
+@media (max-width: 1199px) {
+	.wcpjs-grid-container {
+		grid-template-columns: repeat(var(--wcpjs-cols-laptop), minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 991px) {
+	.wcpjs-grid-container {
+		grid-template-columns: repeat(var(--wcpjs-cols-tablet), minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 767px) {
+	.wcpjs-grid-container {
+		grid-template-columns: repeat(var(--wcpjs-cols-mobile), minmax(0, 1fr));
+		gap: 12px;
+	}
+}
+
+/* ==========================================================================
+   GRID PAGINATION BAR
+   ========================================================================== */
+.wcpjs-grid-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 28px;
+}
+
+.wcpjs-page-num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 38px;
+	height: 38px;
+	padding: 0 12px;
+	border-radius: 8px;
+	background-color: #ffffff;
+	border: 1px solid #e2e8f0;
+	color: #334155 !important;
+	font-size: 13.5px;
+	font-weight: 600;
+	text-decoration: none !important;
+	transition: all 0.2s ease;
+	cursor: pointer;
+}
+
+.wcpjs-page-num:hover {
+	border-color: var(--wcpjs-dot-active);
+	color: var(--wcpjs-dot-active) !important;
+	background-color: #fff5f5;
+}
+
+.wcpjs-page-num.active {
+	background-color: var(--wcpjs-dot-active);
+	border-color: var(--wcpjs-dot-active);
+	color: #ffffff !important;
+	cursor: default;
+	box-shadow: 0 3px 10px rgba(217, 35, 42, 0.22);
+}
+
+.wcpjs-page-dots {
+	color: #94a3b8;
+	font-weight: 600;
+	padding: 0 4px;
+}
+
+/* ==========================================================================
+   PRODUCT CARD
+   ========================================================================== */
+.wcpjs-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	background-color: var(--wcpjs-card-bg);
+	border: var(--wcpjs-card-border-width) solid var(--wcpjs-card-border-color);
+	border-radius: var(--wcpjs-card-radius);
+	padding: var(--wcpjs-card-padding);
+	box-shadow: var(--wcpjs-card-shadow);
+	transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+	overflow: visible;
+}
+
+.wcpjs-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+/* Image Wrapper */
+.wcpjs-image-wrap {
+	position: relative;
+	display: block;
+	width: 100%;
+	aspect-ratio: var(--wcpjs-img-ratio);
+	overflow: hidden;
+	border-radius: calc(var(--wcpjs-card-radius) - 4px);
+	background-color: #ffffff;
+	margin-bottom: 12px;
+	text-decoration: none;
+}
+
+.wcpjs-product-img {
+	width: 100% !important;
+	height: 100% !important;
+	object-fit: var(--wcpjs-img-fit);
+	object-position: center;
+	display: block;
+	transition: transform 0.3s ease;
+}
+
+.wcpjs-card:hover .wcpjs-product-img {
+	transform: scale(1.03);
+}
+
+/* Disable Hover Animation when wcpjs-no-anim is active */
+.wcpjs-no-anim .wcpjs-card,
+.wcpjs-no-anim .wcpjs-card:hover,
+.wcpjs-no-anim .wcpjs-product-img,
+.wcpjs-no-anim .wcpjs-card:hover .wcpjs-product-img {
+	transform: none !important;
+	transition: none !important;
+}
+
+.wcpjs-no-anim .wcpjs-card:hover {
+	box-shadow: var(--wcpjs-card-shadow) !important;
+}
+
+.wcpjs-no-link {
+	cursor: default !important;
+}
+
+/* Discount / Voucher Badge Mode 1: Rounded inside top-left of image (Image 1) */
+.wcpjs-badge-rounded {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	z-index: 3;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--wcpjs-badge-bg);
+	color: var(--wcpjs-badge-color);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1;
+	padding: 6px 9px;
+	border-radius: 6px;
+	letter-spacing: -0.01em;
+	box-shadow: 0 2px 6px rgba(217, 35, 42, 0.28);
+}
+
+/* Mode 1b (default "rounded"): badge yang sama, nempel di pojok kiri atas CARD.
+   Radius kiri-atas mengikuti radius card supaya pas dengan lengkungan border. */
+.wcpjs-badge-rounded.wcpjs-badge-corner {
+	top: calc(var(--wcpjs-card-border-width, 1px) * -1);
+	left: calc(var(--wcpjs-card-border-width, 1px) * -1);
+	z-index: 5;
+	padding: 7px 11px;
+	font-size: 13px;
+	border-radius: var(--wcpjs-card-radius, 14px) 0 10px 0;
+	box-shadow: none;
+	pointer-events: none;
+}
+
+/* Discount / Voucher Badge Mode 2: Scalloped Stamp / Ticket Ribbon at top-left corner of card (Image 2) */
+.wcpjs-badge-ribbon {
+	position: absolute;
+	top: -11px;
+	left: -1px;
+	z-index: 4;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--wcpjs-badge-bg);
+	color: var(--wcpjs-badge-color);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1;
+	padding: 6px 14px;
+	border-radius: 3px;
+	box-shadow: 0 2px 6px rgba(217, 35, 42, 0.22);
+	-webkit-mask-image:
+		radial-gradient(circle at 0 50%, transparent 4px, black 4.5px),
+		radial-gradient(circle at 100% 50%, transparent 4px, black 4.5px);
+	-webkit-mask-composite: destination-in;
+	mask-image:
+		radial-gradient(circle at 0 50%, transparent 4px, black 4.5px),
+		radial-gradient(circle at 100% 50%, transparent 4px, black 4.5px);
+	mask-composite: intersect;
+}
+
+/* Card Body & Typography */
+.wcpjs-card-body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	justify-content: space-between;
+	position: relative;
+	z-index: 2;
+}
+
+.wcpjs-product-title {
+	margin: 0 0 10px 0 !important;
+	padding: 0 !important;
+	font-size: var(--wcpjs-title-size) !important;
+	font-weight: var(--wcpjs-title-weight) !important;
+	line-height: 1.42 !important;
+	text-transform: var(--wcpjs-title-transform);
+	color: var(--wcpjs-title-color);
+}
+
+.wcpjs-product-title a {
+	color: inherit !important;
+	text-decoration: none !important;
+	transition: color 0.2s ease;
+}
+
+.wcpjs-product-title a:hover {
+	color: var(--wcpjs-price-color) !important;
+}
+
+/* Line Clamp for consistent card title height */
+.wcpjs-clamp-lines .wcpjs-product-title a,
+.wcpjs-clamp-lines .wcpjs-product-title .wcpjs-title-text {
+	display: -webkit-box;
+	-webkit-line-clamp: var(--wcpjs-title-lines);
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	min-height: calc(var(--wcpjs-title-size) * 1.42 * var(--wcpjs-title-lines));
+}
+
+/* Footer (Prices, Rating/Sold, Button) */
+.wcpjs-card-footer {
+	margin-top: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.wcpjs-price-block {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.wcpjs-price-regular {
+	font-size: var(--wcpjs-strike-size);
+	color: var(--wcpjs-strike-color);
+	text-decoration: line-through;
+	font-weight: 500;
+	line-height: 1.25;
+	min-height: calc(var(--wcpjs-strike-size) * 1.25);
+}
+
+.wcpjs-price-regular.wcpjs-price-spacer {
+	text-decoration: none;
+	visibility: hidden;
+	user-select: none;
+}
+
+.wcpjs-card-style-2 .wcpjs-price-regular.wcpjs-price-spacer {
+	display: none;
+}
+
+.wcpjs-price-main {
+	font-size: var(--wcpjs-price-size);
+	font-weight: var(--wcpjs-price-weight);
+	color: var(--wcpjs-price-color);
+	line-height: 1.3;
+	letter-spacing: -0.01em;
+}
+
+.wcpjs-price-main .woocommerce-Price-amount,
+.wcpjs-price-regular .woocommerce-Price-amount {
+	color: inherit;
+	font-weight: inherit;
+}
+
+/* Rating & Sold/Views Row (Image 1) */
+.wcpjs-meta-row {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 13px;
+	line-height: 1.2;
+	margin-top: 2px;
+	color: var(--wcpjs-meta-color);
+}
+
+.wcpjs-rating {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: #1e293b;
+	font-weight: 700;
+}
+
+.wcpjs-star-icon {
+	color: var(--wcpjs-star-color);
+	flex-shrink: 0;
+	margin-top: -1px;
+}
+
+.wcpjs-meta-divider {
+	color: #cbd5e1;
+	font-size: 12px;
+}
+
+.wcpjs-sold {
+	color: var(--wcpjs-meta-color);
+	font-weight: 500;
+}
+
+/* Action / Detail Button (Image 2) */
+.wcpjs-btn-wrap {
+	margin-top: 6px;
+	width: 100%;
+}
+
+.wcpjs-action-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	padding: 10px 16px;
+	background-color: var(--wcpjs-btn-bg) !important;
+	color: var(--wcpjs-btn-color) !important;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none !important;
+	border-radius: var(--wcpjs-btn-radius);
+	border: none;
+	cursor: pointer;
+	transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.wcpjs-action-btn:hover,
+.wcpjs-action-btn:focus {
+	background-color: var(--wcpjs-btn-hover-bg) !important;
+	color: var(--wcpjs-btn-color) !important;
+}
+
+.wcpjs-action-btn.wcpjs-btn-disabled,
+.wcpjs-action-btn.wcpjs-no-link {
+	background-color: var(--wcpjs-btn-disabled-bg, #94a3b8) !important;
+	color: var(--wcpjs-btn-disabled-color, #ffffff) !important;
+	cursor: not-allowed !important;
+	pointer-events: none !important;
+	opacity: 0.95;
+	box-shadow: none !important;
+}
+
+.wcpjs-action-btn.wcpjs-btn-disabled:hover,
+.wcpjs-action-btn.wcpjs-no-link:hover,
+.wcpjs-action-btn.wcpjs-btn-disabled:focus,
+.wcpjs-action-btn.wcpjs-no-link:focus {
+	background-color: var(--wcpjs-btn-disabled-bg, #94a3b8) !important;
+	color: var(--wcpjs-btn-disabled-color, #ffffff) !important;
+	transform: none !important;
+}
+
+/* Floating Circular Navigation Arrows (Image 1) */
+.wcpjs-nav-btn {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 10;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background-color: var(--wcpjs-arrow-bg);
+	color: var(--wcpjs-arrow-color);
+	border: 1px solid rgba(226, 232, 240, 0.9);
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	padding: 0;
+	transition: all 0.2s ease;
+}
+
+.wcpjs-nav-prev {
+	left: 10px;
+}
+
+.wcpjs-nav-next {
+	right: 10px;
+}
+
+.wcpjs-nav-btn:hover {
+	background-color: var(--wcpjs-price-color);
+	color: #ffffff;
+	border-color: var(--wcpjs-price-color);
+	box-shadow: 0 6px 16px rgba(217, 35, 42, 0.25);
+}
+
+.wcpjs-nav-btn.swiper-button-disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+/* Slider Pagination Dots (Elongated Active Red Pill like Image 1) */
+.wcpjs-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	margin-top: 10px;
+	position: static !important;
+	width: 100% !important;
+}
+
+.wcpjs-pagination .swiper-pagination-bullet {
+	width: 6px;
+	height: 6px;
+	border-radius: 999px;
+	background-color: var(--wcpjs-dot-inactive);
+	opacity: 1;
+	margin: 0 !important;
+	transition: width 0.25s ease, background-color 0.25s ease;
+	cursor: pointer;
+}
+
+.wcpjs-pagination .swiper-pagination-bullet-active {
+	width: 22px;
+	background-color: var(--wcpjs-dot-active);
+}
+
+/* Flash Sale Countdown Timer */
+.wcpjs-flash-timer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background: #fff1f2;
+	border: 1px solid #fecdd3;
+	border-radius: 6px;
+	padding: 4px 7px;
+	margin-top: 6px;
+	font-size: 11px;
+	color: #9f1239;
+	line-height: 1.2;
+}
+
+.wcpjs-timer-title {
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	white-space: nowrap;
+	font-size: 10px;
+}
+
+.wcpjs-timer-clock {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	font-weight: 700;
+	color: #e11d48;
+}
+
+.wcpjs-t-part {
+	background: #be123c;
+	color: #ffffff;
+	padding: 1px 3px;
+	border-radius: 3px;
+	min-width: 16px;
+	text-align: center;
+	font-size: 10px;
+	display: inline-flex;
+	align-items: baseline;
+	justify-content: center;
+	gap: 1px;
+}
+
+.wcpjs-t-part small {
+	font-size: 7.5px;
+	font-weight: 500;
+	opacity: 0.85;
+}
+
+.wcpjs-t-colon {
+	color: #be123c;
+	font-weight: 800;
+	font-size: 10px;
+}
+
+.wcpjs-timer-expired {
+	font-weight: 700;
+	color: #991b1b;
+	font-size: 10.5px;
+	width: 100%;
+	text-align: center;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 767px) {
+	.wcpjs-slider-outer {
+		--wcpjs-card-padding: 10px;
+	}
+	.wcpjs-product-title {
+		font-size: 13.5px !important;
+	}
+	.wcpjs-price-main {
+		font-size: 15.5px !important;
+	}
+	.wcpjs-nav-btn {
+		width: 32px;
+		height: 32px;
+	}
+	.wcpjs-nav-prev {
+		left: 4px;
+	}
+	.wcpjs-nav-next {
+		right: 4px;
+	}
+}
+
+/* ==========================================================================
+   v1.8.0 — Jadwal Campaign 3 Fase, Harga Flash Terjadwal & Jadwal Tayang
+   ========================================================================== */
+.wcpjs-vis [hidden],
+.wcpjs-vis-msg[hidden],
+.wcpjs-vis-content[hidden],
+.wcpjs-price-set[hidden] {
+	display: none !important;
+}
+
+.wcpjs-price-set {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.wcpjs-vis-msg {
+	padding: 28px 20px;
+	border-radius: 14px;
+	text-align: center;
+	font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.wcpjs-vis-msg a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+/* Tombol campaign: warna per fase dari --wcpjs-camp-bg / --wcpjs-camp-color */
+.wcpjs-action-btn.wcpjs-camp-btn,
+.wcpjs-action-btn.wcpjs-camp-btn:hover,
+.wcpjs-action-btn.wcpjs-camp-btn:focus,
+.wcpjs-action-btn.wcpjs-camp-btn.wcpjs-no-link,
+.wcpjs-action-btn.wcpjs-camp-btn.wcpjs-no-link:hover {
+	background-color: var(--wcpjs-camp-bg, var(--wcpjs-btn-bg)) !important;
+	color: var(--wcpjs-camp-color, var(--wcpjs-btn-color)) !important;
+}
+
+.wcpjs-action-btn.wcpjs-camp-btn[href]:hover,
+.wcpjs-action-btn.wcpjs-camp-btn[href]:focus {
+	filter: brightness(0.9);
+}
+
+.wcpjs-action-btn.wcpjs-camp-btn.wcpjs-no-link {
+	cursor: not-allowed !important;
+	pointer-events: none !important;
+	filter: none;
+	opacity: 1;
+}
+
+.wcpjs-card-locked .wcpjs-camp-link:not([href]) {
+	cursor: default !important;
+	pointer-events: none;
+}
+
+.wcpjs-card-dim .wcpjs-product-img {
+	filter: grayscale(1);
+	opacity: 0.6;
+	transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.wcpjs-card-locked:hover,
+.wcpjs-card-locked:hover .wcpjs-product-img {
+	transform: none !important;
+}
+
+/* Countdown boleh turun baris di card yang sempit (5 kolom / mobile) */
+.wcpjs-flash-timer {
+	flex-wrap: wrap;
+	gap: 3px 4px;
+}

@@ -1,0 +1,329 @@
+/*
+ * Lift – Scroll to Top · frontend
+ * Semua selector memakai prefix .lstt- / #lstt- . Nilai desain datang dari CSS variable
+ * yang dicetak plugin (lihat LSTT_Frontend::inline_css). Nilai di bawah hanya fallback.
+ * Animasi hanya memakai transform & opacity (plus warna/bayangan untuk state hover).
+ */
+
+.lstt-root {
+	--lstt-size: 48px;
+	--lstt-isz: 18px;
+	--lstt-r: 999px;
+	--lstt-bg-rgb: 15, 23, 42;
+	--lstt-bg-a: 0.15;
+	--lstt-hbg-rgb: 10, 0, 0;
+	--lstt-hbg-a: 1;
+	--lstt-ic: #0a0a0a;
+	--lstt-hic: #ff0000;
+	--lstt-bw: 0px;
+	--lstt-bc: #fff;
+	--lstt-hbc: #fff;
+	--lstt-blur: 12px;
+	--lstt-sh: none;
+	--lstt-sh-h: none;
+	--lstt-ox: 24px;
+	--lstt-oy: 125px;
+	--lstt-z: 99980;
+	--lstt-dur: 320ms;
+	--lstt-ease: cubic-bezier(.22, 1, .36, 1);
+	--lstt-ring: #ff0000;
+	--lstt-track: #fff;
+	--lstt-focus: #0a0000;
+
+	position: fixed;
+	bottom: calc(var(--lstt-oy) + env(safe-area-inset-bottom, 0px));
+	z-index: var(--lstt-z);
+	margin: 0;
+	padding: 0;
+	line-height: 1;
+	pointer-events: none;
+	box-sizing: border-box;
+}
+
+.lstt-root *,
+.lstt-root *::before,
+.lstt-root *::after {
+	box-sizing: border-box;
+}
+
+.lstt-root[data-pos="br"] {
+	right: calc(var(--lstt-ox) + env(safe-area-inset-right, 0px));
+}
+
+.lstt-root[data-pos="bl"] {
+	left: calc(var(--lstt-ox) + env(safe-area-inset-left, 0px));
+}
+
+.lstt-root[data-pos="bc"] {
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+/* ---------- Tombol: reset total dari gaya button milik tema / Thrive ---------- */
+
+.lstt-root .lstt-btn {
+	all: unset;
+	display: block;
+	position: relative;
+	cursor: pointer;
+	pointer-events: none;
+	-webkit-tap-highlight-color: transparent;
+	background: none !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	text-shadow: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	line-height: 1 !important;
+
+	opacity: 0;
+	visibility: hidden;
+	transform: var(--lstt-from, none);
+	transition:
+		opacity var(--lstt-dur) var(--lstt-ease),
+		transform var(--lstt-dur) var(--lstt-ease),
+		visibility 0s linear var(--lstt-dur);
+}
+
+.lstt-root[data-state="visible"] .lstt-btn {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	pointer-events: auto;
+	transition:
+		opacity var(--lstt-dur) var(--lstt-ease),
+		transform var(--lstt-dur) var(--lstt-ease),
+		visibility 0s linear 0s;
+}
+
+/* Posisi awal animasi masuk */
+.lstt-root[data-anim="slide"] { --lstt-from: translate3d(0, 24px, 0); }
+.lstt-root[data-anim="scale"] { --lstt-from: scale(.55); }
+.lstt-root[data-anim="pop"]   { --lstt-from: scale(.3); }
+.lstt-root[data-anim="side"][data-pos="br"] { --lstt-from: translate3d(calc(var(--lstt-size) + var(--lstt-ox)), 0, 0); }
+.lstt-root[data-anim="side"][data-pos="bl"] { --lstt-from: translate3d(calc(-1 * (var(--lstt-size) + var(--lstt-ox))), 0, 0); }
+.lstt-root[data-anim="side"][data-pos="bc"] { --lstt-from: translate3d(0, 24px, 0); }
+
+/* ---------- Wrapper float (animasi idle) ---------- */
+
+.lstt-float {
+	display: block;
+}
+
+.lstt-root[data-state="visible"][data-idle="float"] .lstt-float {
+	animation: lstt-float 2.6s ease-in-out infinite;
+}
+
+/* ---------- Wajah tombol ---------- */
+
+.lstt-face {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: var(--lstt-size);
+	height: var(--lstt-size);
+	padding: 0;
+	color: var(--lstt-ic);
+	background-color: rgba(var(--lstt-bg-rgb), var(--lstt-bg-a));
+	border: var(--lstt-bw) solid var(--lstt-bc);
+	border-radius: var(--lstt-r);
+	box-shadow: var(--lstt-sh);
+	transition:
+		transform .22s var(--lstt-ease),
+		background-color .2s ease,
+		border-color .2s ease,
+		color .2s ease,
+		box-shadow .22s ease;
+}
+
+.lstt-root[data-label="1"] .lstt-face {
+	width: auto;
+	min-width: var(--lstt-size);
+	padding: 0 18px 0 14px;
+}
+
+.lstt-root[data-style="glass"] .lstt-face {
+	border-color: rgba(255, 255, 255, .35);
+	-webkit-backdrop-filter: blur(var(--lstt-blur)) saturate(160%);
+	backdrop-filter: blur(var(--lstt-blur)) saturate(160%);
+}
+
+/* Fokus keyboard */
+.lstt-root .lstt-btn:focus-visible .lstt-face {
+	outline: 3px solid var(--lstt-focus);
+	outline-offset: 3px;
+}
+
+/* ---------- Ikon & label ---------- */
+
+.lstt-icon {
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--lstt-isz);
+	height: var(--lstt-isz);
+	color: inherit;
+	transition: transform .22s var(--lstt-ease);
+}
+
+.lstt-icon svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.lstt-icon--img img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.lstt-root .lstt-icon--font {
+	font-size: var(--lstt-isz);
+	line-height: 1;
+}
+
+.lstt-root .lstt-icon--font::before {
+	display: block;
+	width: var(--lstt-isz);
+	height: var(--lstt-isz);
+	font-size: var(--lstt-isz);
+	line-height: 1;
+}
+
+.lstt-label {
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: .01em;
+	line-height: 1;
+	white-space: nowrap;
+	color: inherit;
+}
+
+/* ---------- Progress ring ---------- */
+
+.lstt-ring {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	transform: rotate(-90deg);
+	pointer-events: none;
+	overflow: visible;
+}
+
+.lstt-ring circle {
+	fill: none;
+}
+
+.lstt-ring__track {
+	stroke: var(--lstt-track);
+	stroke-opacity: .22;
+}
+
+.lstt-ring__bar {
+	stroke: var(--lstt-ring);
+	stroke-linecap: round;
+	transition: opacity .2s ease;
+}
+
+/* ---------- Efek hover (hanya perangkat dengan hover sungguhan) ---------- */
+
+@media (hover: hover) {
+	.lstt-root .lstt-btn:hover .lstt-face {
+		color: var(--lstt-hic);
+		background-color: rgba(var(--lstt-hbg-rgb), var(--lstt-hbg-a));
+		border-color: var(--lstt-hbc);
+	}
+
+	.lstt-root[data-hover="lift"] .lstt-btn:hover .lstt-face {
+		transform: translate3d(0, -4px, 0);
+		box-shadow: var(--lstt-sh-h);
+	}
+
+	.lstt-root[data-hover="scale"] .lstt-btn:hover .lstt-face {
+		transform: scale(1.1);
+		box-shadow: var(--lstt-sh-h);
+	}
+
+	.lstt-root[data-hover="glow"] .lstt-btn:hover .lstt-face {
+		box-shadow: 0 0 0 6px rgba(var(--lstt-hbg-rgb), .22), var(--lstt-sh);
+	}
+
+	.lstt-root[data-hover="nudge"] .lstt-btn:hover .lstt-icon {
+		transform: translate3d(0, -3px, 0);
+	}
+}
+
+/* Efek tekan (selalu paling akhir supaya menang atas hover) */
+.lstt-root[data-state] .lstt-btn:active .lstt-face {
+	transform: scale(.94);
+}
+
+/* ---------- Animasi idle: pulse ---------- */
+
+.lstt-root[data-idle="pulse"] .lstt-face::after {
+	content: "";
+	position: absolute;
+	inset: -1px;
+	border-radius: inherit;
+	border: 2px solid rgba(var(--lstt-hbg-rgb), .55);
+	opacity: 0;
+	pointer-events: none;
+}
+
+.lstt-root[data-state="visible"][data-idle="pulse"] .lstt-face::after {
+	animation: lstt-pulse 2.4s ease-out infinite;
+}
+
+.lstt-root[data-idle="pulse"] .lstt-btn:hover .lstt-face::after {
+	animation-play-state: paused;
+	opacity: 0;
+}
+
+@keyframes lstt-pulse {
+	0%   { transform: scale(1);    opacity: .7; }
+	70%  { transform: scale(1.45); opacity: 0; }
+	100% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes lstt-float {
+	0%, 100% { transform: translate3d(0, 0, 0); }
+	50%      { transform: translate3d(0, -4px, 0); }
+}
+
+/* ---------- Aksesibilitas & cetak ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+	.lstt-root .lstt-btn,
+	.lstt-root[data-state="visible"] .lstt-btn,
+	.lstt-face,
+	.lstt-icon,
+	.lstt-ring__bar {
+		transition-duration: .01ms !important;
+		transition-delay: 0s !important;
+	}
+
+	.lstt-root .lstt-float,
+	.lstt-root .lstt-face::after {
+		animation: none !important;
+	}
+
+	.lstt-root .lstt-btn,
+	.lstt-root[data-state] .lstt-btn:hover .lstt-face,
+	.lstt-root[data-state] .lstt-btn:hover .lstt-icon {
+		transform: none !important;
+	}
+}
+
+@media print {
+	.lstt-root {
+		display: none !important;
+	}
+}
