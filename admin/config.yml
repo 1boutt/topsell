@@ -1,40 +1,35 @@
 backend:
   name: turbo-github
   turbo_site_id: edf2a845-d391-4211-a4b5-0cd9ff471235
-
 media_folder: "uploads"
 public_folder: "/uploads"
-
 locale: "id"
-
 site_url: https://topsell.netlify.app
 display_url: https://topsell.netlify.app
-
 publish_mode: simple
-
 collections:
   - name: "products"
-    label: "Produk"
+    label: "Produk Website"
     files:
       - name: "catalog"
-        label: "Katalog Produk Tambahan"
+        label: "Seluruh Katalog Produk"
         file: "data/products.json"
         fields:
           - label: "Daftar Produk"
             name: "products"
             widget: "list"
-            summary: "{{fields.name}} · Rp {{fields.price}} · Stok {{fields.stock}}"
+            summary: "{{fields.name}} · Rp {{fields.price}}"
             fields:
+              - { label: "ID Produk Lama (jangan diubah)", name: "original_id", widget: "string", required: false }
+              - { label: "SKU", name: "sku", widget: "string", required: false }
               - { label: "Nama Produk", name: "name", widget: "string" }
               - { label: "Slug URL", name: "slug", widget: "string", required: false }
-              - label: "Kategori"
-                name: "category"
-                widget: "select"
-                options: ["Handphone", "Aksesoris", "Infinix", "iPhone", "Oppo", "Realme", "Samsung", "Tecno", "Vivo", "Xiaomi"]
+              - { label: "Kategori", name: "category", widget: "string", required: false }
               - { label: "Harga (Rupiah)", name: "price", widget: "number", value_type: "int", min: 0 }
               - { label: "Harga Coret (opsional)", name: "compare_at_price", widget: "number", value_type: "int", required: false, min: 0 }
-              - { label: "Stok", name: "stock", widget: "number", value_type: "int", min: 0 }
+              - { label: "Stok (opsional)", name: "stock", widget: "number", value_type: "int", required: false, min: 0 }
               - { label: "Foto Produk", name: "image", widget: "image" }
+              - { label: "Link Halaman Produk", name: "product_url", widget: "string", required: false }
               - { label: "Deskripsi", name: "description", widget: "text", required: false }
               - { label: "Produk Aktif", name: "active", widget: "boolean", default: true }
   - name: "site_settings"
