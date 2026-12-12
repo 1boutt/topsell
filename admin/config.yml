@@ -1,0 +1,56 @@
+backend:
+  name: github
+  repo: 1boutt/topsell
+  branch: admin-dashboard
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+locale: "id"
+
+site_url: https://topsell.netlify.app
+display_url: https://topsell.netlify.app
+
+publish_mode: simple
+
+collections:
+  - name: "products"
+    label: "Produk"
+    label_singular: "Produk"
+    folder: "data/products"
+    create: true
+    delete: true
+    extension: "json"
+    format: "json"
+    slug: "{{slug}}"
+    summary: "{{name}} · Rp {{price}} · Stok {{stock}}"
+    sortable_fields: ["name", "category", "price", "stock"]
+    fields:
+      - { label: "Nama Produk", name: "name", widget: "string" }
+      - { label: "Slug URL", name: "slug", widget: "string", required: false }
+      - label: "Kategori"
+        name: "category"
+        widget: "select"
+        options: ["Handphone", "Aksesoris", "Infinix", "iPhone", "Oppo", "Realme", "Samsung", "Tecno", "Vivo", "Xiaomi"]
+      - { label: "Harga (Rupiah)", name: "price", widget: "number", value_type: "int", min: 0 }
+      - { label: "Harga Coret (opsional)", name: "compare_at_price", widget: "number", value_type: "int", required: false, min: 0 }
+      - { label: "Stok", name: "stock", widget: "number", value_type: "int", min: 0 }
+      - { label: "Foto Produk", name: "image", widget: "image" }
+      - { label: "Deskripsi", name: "description", widget: "text", required: false }
+      - { label: "Produk Aktif", name: "active", widget: "boolean", default: true }
+  - name: "site_settings"
+    label: "Pengaturan Toko"
+    files:
+      - name: "homepage"
+        label: "Beranda, Banner & Informasi Toko"
+        file: "data/site-settings.json"
+        fields:
+          - { label: "Nama Toko", name: "store_name", widget: "string" }
+          - { label: "Logo", name: "logo", widget: "image", required: false }
+          - { label: "Banner Utama", name: "hero_banner", widget: "image", required: false }
+          - { label: "Judul Banner", name: "hero_title", widget: "string", required: false }
+          - { label: "Teks Banner", name: "hero_text", widget: "text", required: false }
+          - { label: "Nomor WhatsApp", name: "whatsapp", widget: "string", required: false }
+          - { label: "Pengumuman Promo", name: "promotion_text", widget: "text", required: false }
