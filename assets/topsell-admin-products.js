@@ -1,94 +1,66 @@
 (function () {
   "use strict";
-  const money = value => new Intl.NumberFormat("id-ID", {
-    style: "currency", currency: "IDR", maximumFractionDigits: 0
-  }).format(Number(value || 0));
-
-  function element(tag, className, text) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
+  const money = value => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(value || 0));
+  const clean = value => String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function el(tag, cls, text) { const node = document.createElement(tag); if (cls) node.className = cls; if (text !== undefined) node.textContent = text; return node; }
+  function categoryForPath(path) { const match = path.match(/\/product-category\/(.*?)(?:\/index\.html)?\/?$/); return match ? match[1].split("/").pop().toLowerCase() : ""; }
+  function matchesCategory(product, route) {
+    if (!route) return true;
+    const category = clean(product.category);
+    if (route === "handphone") return /iphone|samsung|xiaomi|infinix|oppo|vivo|realme|tecno|handphone/.test(category);
+    if (route === "aksesoris-handphone") return /aksesoris|aksesories|tws|holder|powerbank|tempered|memori|converter/.test(category);
+    return category === route || category.includes(route);
   }
-
-  async function loadAdminProducts() {
+  function updateExistingCard(card, product) {
+    if (product.active === false) { card.hidden = true; return; }
+    card.hidden = false;
+    const title = card.querySelector(".woocommerce-loop-product__title");
+    if (title) title.textContent = product.name;
+    const image = card.querySelector("img");
+    if (image && product.image) { image.src = product.image; image.alt = product.name; image.removeAttribute("srcset"); }
+    const price = card.querySelector(".price");
+    if (price) price.textContent = money(product.price);
+    card.querySelectorAll("a").forEach(a => { if (a.classList.contains("woocommerce-LoopProduct-link") || a.classList.contains("custom-detail-btn")) { if (product.product_url) a.href = product.product_url; } });
+  }
+  function createNewCard(product, phone) {
+    const item = el("li", "post-wrapper product topsell-admin-product");
+    const link = el("a", "woocommerce-LoopProduct-link woocommerce-loop-product__link");
+    link.href = product.product_url || (phone ? "https://wa.me/" + phone + "?text=" + encodeURIComponent("Halo TopSell, saya tertarik dengan " + product.name) : "#");
+    const wrap = el("div", "woo-thumbnail-wrap");
+    const img = document.createElement("img"); img.loading = "lazy"; img.alt = product.name; img.src = product.image;
+    wrap.appendChild(img); link.appendChild(wrap); link.appendChild(el("h2", "woocommerce-loop-product__title", product.name)); link.appendChild(el("span", "price", money(product.price)));
+    item.appendChild(link);
+    if (product.description) item.appendChild(el("p", "topsell-admin-product__description", product.description));
+    return item;
+  }
+  async function load() {
     const host = document.querySelector(".tcb-woo-shop");
     if (!host) return;
-
     try {
-      const [productsResponse, settingsResponse] = await Promise.all([
-        fetch("/data/products.json", { cache: "no-store" }),
-        fetch("/data/site-settings.json", { cache: "no-store" }).catch(() => null)
-      ]);
-      if (!productsResponse.ok) return;
-      const catalog = await productsResponse.json();
-      const settings = settingsResponse && settingsResponse.ok
-        ? await settingsResponse.json() : {};
+      const [catalogResponse, settingsResponse] = await Promise.all([fetch("/data/products.json", { cache: "no-store" }), fetch("/data/site-settings.json", { cache: "no-store" }).catch(() => null)]);
+      if (!catalogResponse.ok) return;
+      const catalog = await catalogResponse.json();
+      const settings = settingsResponse && settingsResponse.ok ? await settingsResponse.json() : {};
       const products = Array.isArray(catalog.products) ? catalog.products : [];
-      const activeProducts = products.filter(p =>
-        p && p.active !== false && p.name && p.image
-      );
-      if (!activeProducts.length) return;
-
-      const section = element("section", "topsell-admin-products");
-      section.setAttribute("aria-label", "Produk tambahan dari Admin");
-      const title = element("h2", "topsell-admin-products__title", "Produk Pilihan TopSell");
-      section.appendChild(title);
-
-      const list = element("ul", "products columns-5 topsell-admin-products__list");
-      activeProducts.forEach(product => {
-        const item = element("li", "post-wrapper product topsell-admin-product");
-        const imageWrap = element("div", "woo-thumbnail-wrap");
-        const image = document.createElement("img");
-        image.loading = "lazy";
-        image.alt = product.name;
-        image.src = product.image;
-        image.onerror = () => { imageWrap.hidden = true; };
-        imageWrap.appendChild(image);
-        item.appendChild(imageWrap);
-
-        const name = element("h3", "woocommerce-loop-product__title", product.name);
-        item.appendChild(name);
-        if (product.category) item.appendChild(element("p", "topsell-admin-product__category", product.category));
-
-        const price = element("p", "price");
-        if (product.compare_at_price && Number(product.compare_at_price) > Number(product.price)) {
-          const oldPrice = element("del", "", money(product.compare_at_price));
-          price.appendChild(oldPrice);
-        }
-        price.appendChild(element("ins", "", money(product.price)));
-        item.appendChild(price);
-
-        const stock = Number(product.stock || 0);
-        item.appendChild(element("p", "topsell-admin-product__stock",
-          stock > 0 ? "Stok tersedia: " + stock : "Stok habis"));
-
-        if (product.description) {
-          item.appendChild(element("p", "topsell-admin-product__description", product.description));
-        }
-
-        const phone = String(settings.whatsapp || "").replace(/[^0-9]/g, "");
-        if (phone) {
-          const button = element("a", "button topsell-admin-product__button", "Tanya via WhatsApp");
-          button.href = "https://wa.me/" + phone + "?text=" +
-            encodeURIComponent("Halo TopSell, saya tertarik dengan " + product.name);
-          button.target = "_blank";
-          button.rel = "noopener noreferrer";
-          item.appendChild(button);
-        }
-        list.appendChild(item);
+      const byId = new Map(products.filter(p => p.original_id).map(p => [String(p.original_id), p]));
+      const seen = new Set();
+      host.querySelectorAll("li.product[class*='post-']").forEach(card => {
+        const match = card.className.match(/(?:^|\s)post-(\d+)(?:\s|$)/);
+        if (!match) return;
+        const id = match[1], product = byId.get(id);
+        if (!product) return;
+        seen.add(id); updateExistingCard(card, product);
       });
-
-      section.appendChild(list);
-      host.appendChild(section);
-    } catch (error) {
-      console.warn("TopSell: katalog Admin belum dapat dimuat.", error);
-    }
+      const route = categoryForPath(location.pathname);
+      const newProducts = products.filter(p => p && p.active !== false && p.name && p.image && !seen.has(String(p.original_id || "")) && matchesCategory(p, route));
+      if (!newProducts.length) return;
+      const section = el("section", "topsell-admin-products");
+      section.appendChild(el("h2", "topsell-admin-products__title", "Produk Pilihan TopSell"));
+      const list = el("ul", "products columns-5 topsell-admin-products__list");
+      const phone = String(settings.whatsapp || "").replace(/[^0-9]/g, "");
+      newProducts.forEach(p => list.appendChild(createNewCard(p, phone)));
+      section.appendChild(list); host.appendChild(section);
+    } catch (error) { console.warn("TopSell: katalog Admin belum dapat dimuat.", error); }
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", loadAdminProducts, { once: true });
-  } else {
-    loadAdminProducts();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load, { once: true }); else load();
 })();
