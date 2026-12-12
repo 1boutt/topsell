@@ -22,6 +22,21 @@
     if (price) price.textContent = money(product.price);
     card.querySelectorAll("a").forEach(a => { if (a.classList.contains("woocommerce-LoopProduct-link") || a.classList.contains("custom-detail-btn")) { if (product.product_url) a.href = product.product_url; } });
   }
+  function updateDetailPage(product) {
+    if (product.active === false) {
+      const notice = el("p", "topsell-admin-product-disabled", "Produk ini sedang tidak tersedia.");
+      const summary = document.querySelector(".summary");
+      if (summary && !summary.querySelector(".topsell-admin-product-disabled")) summary.prepend(notice);
+      return;
+    }
+    const title = document.querySelector("h1.product_title");
+    if (title) title.textContent = product.name;
+    const price = document.querySelector(".summary .price");
+    if (price) price.textContent = money(product.price);
+    const image = document.querySelector(".woocommerce-product-gallery__image img");
+    if (image && product.image) { image.src = product.image; image.alt = product.name; image.removeAttribute("srcset"); image.removeAttribute("data-large_image"); }
+    document.title = product.name + " | TopSell";
+  }
   function createNewCard(product, phone) {
     const item = el("li", "post-wrapper product topsell-admin-product");
     const link = el("a", "woocommerce-LoopProduct-link woocommerce-loop-product__link");
@@ -34,8 +49,6 @@
     return item;
   }
   async function load() {
-    const host = document.querySelector(".tcb-woo-shop");
-    if (!host) return;
     try {
       const [catalogResponse, settingsResponse] = await Promise.all([fetch("/data/products.json", { cache: "no-store" }), fetch("/data/site-settings.json", { cache: "no-store" }).catch(() => null)]);
       if (!catalogResponse.ok) return;
@@ -43,6 +56,10 @@
       const settings = settingsResponse && settingsResponse.ok ? await settingsResponse.json() : {};
       const products = Array.isArray(catalog.products) ? catalog.products : [];
       const byId = new Map(products.filter(p => p.original_id).map(p => [String(p.original_id), p]));
+      const detailId = document.body.className.match(/postid-(\d+)/)?.[1];
+      if (detailId && byId.has(detailId)) updateDetailPage(byId.get(detailId));
+      const host = document.querySelector(".tcb-woo-shop");
+      if (!host) return;
       const seen = new Set();
       host.querySelectorAll("li.product[class*='post-']").forEach(card => {
         const match = card.className.match(/(?:^|\s)post-(\d+)(?:\s|$)/);
