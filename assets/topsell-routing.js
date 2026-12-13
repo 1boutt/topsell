@@ -60,6 +60,13 @@
   document.addEventListener("submit", function (event) {
     const form = event.target;
     if (!form || !form.action) return;
+    const queuedItems = form.dataset.topsellCartItems;
+    if (queuedItems) {
+      event.preventDefault();
+      saveCartFromUrl(new URL("/cart/?items=" + encodeURIComponent(queuedItems), location.origin));
+      location.assign("/cart/");
+      return;
+    }
     const target = localUrl(form.action);
     if (!target) return;
     event.preventDefault();
