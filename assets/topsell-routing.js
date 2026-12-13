@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const ORIGINAL_HOSTS = new Set(["topsellbelanja.com","www.topsellbelanja.com","store.topsellbelanja.com"]);
+  const ORIGINAL_HOSTS = new Set(["topsellbelanja.com","www.topsellbelanja.com","store.topsellbelanja.com","topsell.netlify.app"]);
   const CART_KEY = "topsell_local_cart_v1";
   function localUrl(value) {
     try {
