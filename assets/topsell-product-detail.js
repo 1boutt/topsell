@@ -17,9 +17,23 @@
     return el;
   };
   try {
-    const response = await fetch("/data/products.json?v=20261213-2", { cache: "no-store" });
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    const data = await response.json();
+    let response;
+    let lastError;
+    for (const url of ["/data/products.json?v=20261213-3", "/data/products.json?refresh=" + Date.now()]) {
+      try {
+        response = await fetch(url, { cache: "no-store", headers: { "Accept": "application/json" } });
+        if (!response.ok) throw new Error("HTTP " + response.status + " saat membuka " + url);
+        break;
+      } catch (error) {
+        lastError = error;
+        response = null;
+      }
+    }
+    if (!response) throw lastError || new Error("Katalog tidak dapat diakses");
+    const raw = await response.text();
+    let data;
+    try { data = JSON.parse(raw); }
+    catch (_) { throw new Error("Data katalog bukan JSON yang valid (respons dimulai: " + raw.slice(0, 80) + ")"); }
     const products = Array.isArray(data) ? data : (Array.isArray(data.products) ? data.products : []);
     const requested = slugOf(location.pathname);
     const product = products.find(item =>
@@ -91,6 +105,7 @@
     wrap.append(image, info);
     host.replaceChildren(wrap);
   } catch (error) {
-    host.textContent = "Produk belum dapat dimuat. Silakan coba muat ulang halaman.";
+    console.error("TopSell product detail error:", error);
+    host.textContent = "Produk gagal dimuat: " + (error && error.message ? error.message : "kesalahan tidak diketahui") + ".";
   }
 })();
