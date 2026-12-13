@@ -1,6 +1,7 @@
 backend:
   name: turbo-github
   turbo_site_id: edf2a845-d391-4211-a4b5-0cd9ff471235
+  branch: main
 media_folder: "uploads"
 public_folder: "/uploads"
 locale: "id"
@@ -14,6 +15,7 @@ collections:
       - name: "catalog"
         label: "Seluruh Katalog Produk"
         file: "data/products.json"
+        format: "json"
         fields:
           - label: "Daftar Produk"
             name: "products"
@@ -38,6 +40,7 @@ collections:
       - name: "homepage"
         label: "Beranda, Banner & Informasi Toko"
         file: "data/site-settings.json"
+        format: "json"
         fields:
           - { label: "Nama Toko", name: "store_name", widget: "string" }
           - { label: "Logo", name: "logo", widget: "image", required: false }
