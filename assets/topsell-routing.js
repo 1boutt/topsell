@@ -43,6 +43,14 @@
   document.addEventListener("click", function (event) {
     const a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
     if (!a) return;
+    const queuedItems = a.dataset.topsellCartItems;
+    if (queuedItems) {
+      event.preventDefault();
+      saveCartFromUrl(new URL("/cart/?items=" + encodeURIComponent(queuedItems), location.origin));
+      delete a.dataset.topsellCartItems;
+      location.assign("/cart/");
+      return;
+    }
     const target = localUrl(a.href);
     if (!target) return;
     event.preventDefault();
