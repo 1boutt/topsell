@@ -49,3 +49,98 @@ collections:
           - { label: "Teks Banner", name: "hero_text", widget: "text", required: false }
           - { label: "Nomor WhatsApp", name: "whatsapp", widget: "string", required: false }
           - { label: "Pengumuman Promo", name: "promotion_text", widget: "text", required: false }
+
+  - name: "website_content"
+    label: "Kelola Seluruh Website"
+    files:
+      - name: "content"
+        label: "Konten Website"
+        file: "data/site-content.json"
+        format: "json"
+        fields:
+          - label: "Kategori Tambahan"
+            name: "categories"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Nama Kategori", name: "name", widget: "string" }
+              - { label: "Foto", name: "image", widget: "image", required: false }
+              - { label: "Link", name: "url", widget: "string", required: false }
+              - { label: "Aktif", name: "active", widget: "boolean", default: true }
+          - label: "Promo & Diskon"
+            name: "promotions"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Judul Promo", name: "title", widget: "string" }
+              - { label: "Deskripsi", name: "description", widget: "text", required: false }
+              - { label: "Foto Banner", name: "image", widget: "image", required: false }
+              - { label: "Harga Promo", name: "price", widget: "number", required: false, value_type: "int", min: 0 }
+              - { label: "Link", name: "url", widget: "string", required: false }
+              - { label: "Aktif", name: "active", widget: "boolean", default: true }
+          - label: "Event"
+            name: "events"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Nama Event", name: "title", widget: "string" }
+              - { label: "Jadwal", name: "text", widget: "string", required: false }
+              - { label: "Deskripsi", name: "description", widget: "text", required: false }
+              - { label: "Foto", name: "image", widget: "image", required: false }
+              - { label: "Link", name: "url", widget: "string", required: false }
+              - { label: "Aktif", name: "active", widget: "boolean", default: true }
+          - label: "Artikel"
+            name: "articles"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Judul Artikel", name: "title", widget: "string" }
+              - { label: "Isi Ringkas", name: "description", widget: "text", required: false }
+              - { label: "Foto", name: "image", widget: "image", required: false }
+              - { label: "Link Artikel", name: "url", widget: "string", required: false }
+              - { label: "Aktif", name: "active", widget: "boolean", default: true }
+          - label: "Ulasan Pelanggan"
+            name: "testimonials"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Nama Pelanggan", name: "name", widget: "string" }
+              - { label: "Ulasan", name: "description", widget: "text" }
+              - { label: "Foto", name: "image", widget: "image", required: false }
+              - { label: "Tampilkan", name: "active", widget: "boolean", default: true }
+          - label: "Penghargaan"
+            name: "awards"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Nama Penghargaan", name: "title", widget: "string" }
+              - { label: "Keterangan", name: "description", widget: "text", required: false }
+              - { label: "Foto / Sertifikat", name: "image", widget: "image", required: false }
+              - { label: "Aktif", name: "active", widget: "boolean", default: true }
+          - label: "Lokasi Toko"
+            name: "stores"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Nama Cabang", name: "name", widget: "string" }
+              - { label: "Alamat", name: "address", widget: "text" }
+              - { label: "Nomor Telepon", name: "phone", widget: "string", required: false }
+              - { label: "Link Google Maps", name: "url", widget: "string", required: false }
+              - { label: "Aktif", name: "active", widget: "boolean", default: true }
+          - label: "Menu Navigasi Tambahan"
+            name: "navigation"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Nama Menu", name: "label", widget: "string" }
+              - { label: "Alamat Link", name: "url", widget: "string" }
+              - { label: "Aktif", name: "active", widget: "boolean", default: true }
+          - { label: "Teks Footer", name: "footer_text", widget: "text", required: false }
+          - label: "Link Footer"
+            name: "footer_links"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Nama Link", name: "label", widget: "string" }
+              - { label: "Alamat Link", name: "url", widget: "string" }
+              - { label: "Aktif", name: "active", widget: "boolean", default: true }
