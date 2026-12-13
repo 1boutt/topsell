@@ -1,0 +1,18 @@
+/* Styling khusus katalog tambahan dari Admin. Tidak mengubah kartu produk lama. */
+.topsell-admin-products{clear:both;width:100%;margin:36px 0 24px;padding:24px 0;border-top:1px solid #e5e7eb}
+.topsell-admin-products__title{margin:0 0 20px;font-size:clamp(21px,3vw,28px);line-height:1.25;font-weight:700;color:#202124}
+.topsell-admin-products__list{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px!important;margin:0!important;padding:0!important;list-style:none!important}
+.topsell-admin-product{min-width:0;display:flex;flex-direction:column;gap:8px;padding:12px!important;border:1px solid #e8e8e8;border-radius:12px;background:#fff;box-sizing:border-box}
+.topsell-admin-product .woo-thumbnail-wrap{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f8f8f8;border-radius:8px}
+.topsell-admin-product .woo-thumbnail-wrap img{width:100%;height:100%;object-fit:contain}
+.topsell-admin-product .woocommerce-loop-product__title{font-size:14px;line-height:1.4;margin:4px 0;color:#202124}
+.topsell-admin-product__category,.topsell-admin-product__stock,.topsell-admin-product__description{font-size:12px;line-height:1.45;margin:0;color:#666}
+.topsell-admin-product .price{font-size:15px;font-weight:700;margin:0;color:#d62828}
+.topsell-admin-product .price del{display:block;font-size:12px;font-weight:400;color:#888}
+.topsell-admin-product .price ins{text-decoration:none}
+.topsell-admin-product__button{display:inline-block;text-align:center;margin-top:auto;padding:9px 12px;border-radius:7px;background:#128c4a;color:#fff!important;text-decoration:none!important;font-size:12px;font-weight:700}
+@media(max-width:900px){.topsell-admin-products__list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.topsell-admin-products{margin-top:26px;padding-top:18px}.topsell-admin-products__list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important}.topsell-admin-product{padding:8px!important}.topsell-admin-product .woocommerce-loop-product__title{font-size:13px}.topsell-admin-product .price{font-size:14px}}
+
+.topsell-admin-stock{font-size:12px;line-height:1.4;margin:4px 0;color:#666}
+.topsell-admin-product-disabled{padding:10px 12px;border-radius:8px;background:#fff2f2;color:#b42318;font-weight:700}
