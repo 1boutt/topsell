@@ -4,9 +4,9 @@
   const slugOf = value => {
     try {
       const path = new URL(String(value || ""), location.origin).pathname;
-      return decodeURIComponent(path).replace(/\/+$/, "").split("/").filter(Boolean).pop().toLowerCase();
+      return (decodeURIComponent(path).replace(/\/+$/, "").split("/").filter(Boolean).pop() || "").toLowerCase();
     } catch (_) {
-      return decodeURIComponent(String(value || "")).replace(/\/+$/, "").split("/").filter(Boolean).pop().toLowerCase();
+      return (decodeURIComponent(String(value || "")).replace(/\/+$/, "").split("/").filter(Boolean).pop() || "").toLowerCase();
     }
   };
   const addText = (parent, tag, text, className) => {
