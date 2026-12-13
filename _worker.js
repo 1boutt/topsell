@@ -16,7 +16,7 @@ export default {
     if (!type.includes("text/html") || path.startsWith("/admin/")) return response;
     const html = await response.text();
     if (html.includes("/assets/topsell-routing.js")) return response;
-    const injected = html.replace(/<\\/body>/i, '<script defer src="/assets/topsell-routing.js"></script></body>');
+    const injected = html.replace(/<\/body>/i, '<script defer src="/assets/topsell-routing.js"></script></body>');
     const headers = new Headers(response.headers);
     headers.delete("content-length");
     headers.delete("content-encoding");
